@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es" data-type="product">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMR Drop Shop</title>
+<meta name="description" content="CMR Drop Shop: sudaderas Essentials y STWD, gorras originales y perfumes de 100 ml. Envíos a todo el país. Pedidos por Instagram @cmr_drop_shop.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: directo, de barrio, sin rodeos: qué hay, cuánto cuesta, cómo se pide.
+   IDEA: un drop de streetwear: piezas sobre fondo negro como en un rack iluminado.
+   PICTURE: las fotos reales de cada pieza, grandes, en placas claras.
+   COLOUR and TYPE: negro, hueso y azul eléctrico; Anton condensada + Inter.
+   LAYOUT: hero con collage de fotos, catálogo por secciones, carrito lateral. */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);color-scheme:dark;--bg:#0b0b0c;--s1:#151517;--s2:#1e1e21;--line:#2b2b2f;--ink:#f1efe9;--mut:#a3a19b;--acc:#2D4760;--acc-hi:#36567a;--acc-txt:#a9c1da;--acc-ink:#fff;--tile:#ecebe7;--r:14px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(4vw,16px)}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:100}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--acc-txt);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.02;text-wrap:balance}
+h1,h2{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(44px,6.4vw,92px)}
+h2{font-size:clamp(34px,4.2vw,56px)}
+h3{font-size:16px;font-weight:600;line-height:1.3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease}
+.btn:active{transform:scale(.97);transition-duration:120ms}
+.btn.ghost{background:transparent;color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px)}.btn:hover:active{transform:scale(.97)}.btn.ghost:hover{background:var(--ink);color:var(--bg)}}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(11,11,12,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:72px}
+.logo img{height:58px;width:auto}
+nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.main a{text-decoration:none;color:var(--mut);font-weight:500;padding:12px 12px;border-radius:999px;transition:color 200ms ease,background-color 200ms ease}
+@media(hover:hover) and (pointer:fine){nav.main a:hover{color:var(--ink);background:var(--s2)}}
+.cartbtn{position:relative}
+.count{will-change:transform;display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-size:12px;font-weight:700}
+@media(max-width:860px){nav.main{display:none}.cartbtn{margin-left:auto}}
+
+/* hero */
+.hero{padding:clamp(56px,6.5vw,96px) 0 clamp(28px,4vw,48px);display:flex;align-items:center}
+.hero .wrap{display:grid;gap:clamp(24px,3.5vw,48px);width:100%}
+.htxt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.htxt h1{font-size:clamp(44px,5.6vw,84px)}
+.htxt p.lead{margin-top:0}
+.hero p.lead{font-size:18px;color:var(--mut);max-width:34em;margin:22px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 30px;padding:0;list-style:none;font-weight:600}
+.facts li{white-space:nowrap}
+.facts b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;color:var(--acc-txt);margin-right:6px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.collage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
+.collage .ph{aspect-ratio:5/4;max-height:38svh;width:100%}
+.collage .ph img{padding:var(--pad,9%)}
+.ph{background:var(--tile);border-radius:var(--r);overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:contain;transition:transform 500ms var(--ease-out)}
+.ph.fit img{padding:6%}
+@media(hover:hover) and (pointer:fine){a.ph:hover img,.card:hover .ph img{transform:scale(1.03)}}
+.e{animation:up 700ms var(--ease-out) both;animation-delay:var(--d,0ms)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes fade{from{opacity:0}}
+@media(max-width:820px){.hero{min-height:0}.htxt{grid-template-columns:1fr}.collage .ph{aspect-ratio:1/1;max-height:none}}
+@media(max-width:600px){.acts .btn{flex:1 1 100%}}
+
+/* brand strip */
+.strip{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:Anton,sans-serif;font-size:22px;text-transform:uppercase;color:var(--mut)}
+.strip div{display:inline-flex;gap:40px;animation:slide 48s linear infinite;padding-right:40px}
+.strip span::after{content:"✦";margin-left:40px;color:var(--acc)}
+.strip:hover div{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* catalog */
+.chips{position:sticky;top:72px;z-index:30;background:rgba(11,11,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.chips .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none}
+.chips a{flex:none;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:11px 18px;font-weight:600;font-size:14px;color:var(--mut);transition:color 200ms ease,border-color 200ms ease}
+.chips a.on{border-color:var(--ink);color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.chips a:hover{border-color:var(--ink);color:var(--ink)}}
+.cat{padding:clamp(44px,6vw,80px) 0 0}
+.cathead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:28px}
+.cathead p{margin:10px 0 0;color:var(--mut);max-width:38em}
+.price-tag{font-family:Anton,sans-serif;font-size:28px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+@media(min-width:761px){.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--line);border-radius:calc(var(--r) + 4px);padding:8px;transition:transform 250ms var(--ease-out),border-color 200ms ease}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-2px);border-color:#3c3c42}}
+.card .ph{aspect-ratio:4/5}
+.badge{position:absolute;top:10px;left:10px;background:#0b0b0c;color:var(--ink);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.info{padding:12px 6px 6px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info small{color:var(--mut);font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;flex-wrap:wrap}
+.pr{font-weight:700;font-size:17px;white-space:nowrap}
+.sizes{display:flex;gap:6px;flex-wrap:wrap}
+.sizes button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease,transform 120ms var(--ease-out)}
+.sizes button:active{transform:scale(.95)}
+@media(hover:hover) and (pointer:fine){.sizes button:hover{border-color:var(--mut)}}
+.sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.add{min-height:44px;padding:0 16px;font-size:14px}
+.add span{display:inline-block;transition:filter 200ms ease,opacity 200ms ease}.add.swap span{filter:blur(2px);opacity:.6}
+.add.done{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+@media(max-width:600px){.card .row .add{flex:1 1 100%}.sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.sizes button{min-width:0;padding:0}}
+
+/* how */
+.how{padding:clamp(56px,7vw,96px) 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.step{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.step h3{font-size:20px;margin-bottom:8px}
+.step p{margin:0;color:var(--mut)}
+.step .n{font-family:Anton,sans-serif;font-size:44px;color:var(--acc-txt);line-height:1;margin-bottom:14px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* close */
+.close{border-top:1px solid var(--line);padding:clamp(56px,8vw,110px) 0 40px;overflow:hidden}
+.big{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(56px,15vw,230px);line-height:.88;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:1.5px var(--ink);white-space:nowrap}
+.big span{color:var(--ink);-webkit-text-stroke:0}
+.foot{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin-top:40px;color:var(--mut);font-size:14px}
+.foot img{height:56px;width:auto}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity 220ms ease;z-index:60}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--s1);border-left:1px solid var(--line);z-index:61;transform:translateX(100%);transition:transform 220ms var(--ease-out);display:flex;flex-direction:column}
+.open .scrim{opacity:1;pointer-events:auto;transition-duration:300ms}.open .drawer{transform:none;transition:transform 380ms var(--ease-drawer)}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:30px}
+.x{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.items{flex:1;overflow-y:auto;padding:8px 20px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .ph{width:64px;height:76px;border-radius:10px}
+.it b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.it small{color:var(--mut)}
+.qty{display:flex;align-items:center;gap:4px;margin-top:6px}
+.qty button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.rm{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font-size:13px;min-height:32px}
+.empty{color:var(--mut);padding:40px 0;text-align:center}
+.df{border-top:1px solid var(--line);padding:16px 20px 20px;display:grid;gap:10px}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
+.df label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+.df input{font:16px Inter,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.df .note{font-size:13px;color:var(--mut);margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity 400ms ease,transform 400ms ease;z-index:80;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.toast{bottom:auto;top:84px;transform:translate(-50%,-20px)}}
+.mbar{display:none}
+@media(max-width:760px){.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50}.mbar.on{display:flex}.mbar .btn{flex:1;box-shadow:0 8px 30px rgba(0,0,0,.5)}}
+
+
+/* graffiti doodles */
+.dd{position:absolute;pointer-events:none;color:var(--acc-txt);overflow:visible;filter:none}
+.dd.ink{color:var(--ink);filter:drop-shadow(0 0 6px rgba(241,239,233,.25))}
+.dd.dark{color:#0b0b0c;filter:none}
+.dd.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1100ms var(--ease-out) forwards;animation-delay:var(--dd,400ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.rel{position:relative}
+.ttl{display:inline-flex;align-items:center;gap:14px}
+.faqside{position:relative}
+.faqside .ask{margin-top:28px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:22px;max-width:340px}
+.faqside .ask p{margin:6px 0 16px;color:var(--mut)}
+.faqside .bigc{position:relative;display:block;width:min(200px,55%);height:auto;aspect-ratio:6/5;margin-top:34px;color:var(--acc-txt);transform:rotate(-8deg)}
+@media(min-width:821px){.faqside{position:sticky;top:160px;align-self:start}}
+.step{position:relative}
+.step .dd{width:56px;height:34px;right:-40px;top:34px;z-index:2;transform:rotate(-6deg)}
+@media(max-width:760px){.step .dd{right:24px;top:auto;bottom:-30px;transform:rotate(80deg)}.steps{gap:28px}}
+@media(max-width:600px){.hide-s{display:none}.edge{right:0!important}}
+html{overflow-x:clip}
+/* perks */
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:8px 0 0}
+.perk{display:flex;gap:14px;align-items:flex-start;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.perk svg{flex:none;width:28px;height:28px;color:var(--acc-txt)}
+.perk b{display:block;font-size:15px}.perk span{color:var(--mut);font-size:14px;line-height:1.4}
+@media(max-width:980px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.perks{grid-template-columns:1fr}}
+/* spotlight */
+.spot{padding:clamp(48px,6vw,88px) 0}
+.spotg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center}
+.spotph{aspect-ratio:1/1;border-radius:calc(var(--r) + 6px)}
+.spotph img{transition:opacity 200ms ease}
+.spotph.swap img{opacity:.3}
+.spot h2{margin-bottom:14px}
+.spot .now{font-size:22px;font-weight:600;margin:18px 0 4px}
+.spot .pr{font-size:20px}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.sw button{width:44px;height:44px;border-radius:999px;border:2px solid var(--line);padding:4px;background:none;cursor:pointer;transition:border-color 160ms ease,transform 120ms var(--ease-out)}
+.sw button i{display:block;width:100%;height:100%;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.sw button:active{transform:scale(.92)}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.spot .sizes{margin-bottom:16px}
+@media(max-width:820px){.spotg{grid-template-columns:1fr}}
+/* tools */
+.chips .wrap{flex-wrap:nowrap;align-items:center;overflow:visible}
+.chips .links{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tools{display:flex;gap:8px;flex:none}
+.tools input,.tools select{font:500 15px Inter,sans-serif;background:var(--s1);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 16px;height:44px}
+.tools input{width:200px}
+.tools select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+@media(max-width:900px){.chips{position:relative;top:auto}.chips .wrap{flex-wrap:wrap}.tools{width:100%}.tools input{flex:1;width:auto}}
+.noresult{color:var(--mut);padding:24px 0 0}
+[hidden]{display:none!important}
+/* faq */
+.faq{padding:0 0 clamp(64px,9vw,120px)}
+.faqg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,64px)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-weight:600;font-size:17px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;color:var(--acc-txt);transition:transform 200ms var(--ease-out)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 20px;color:var(--mut);max-width:60ch}
+@media(max-width:820px){.faqg{grid-template-columns:1fr}}
+/* ig */
+.ig{background:var(--ink);color:var(--bg);padding:clamp(56px,8vw,104px) 0}
+.igg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
+.ig p{color:#55534e;font-size:18px;margin:16px 0 28px;max-width:30em}
+.ig .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.mos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mos .ph{aspect-ratio:1/1;border-radius:12px}
+@media(max-width:820px){.igg{grid-template-columns:1fr}}
+
+/* final: negro + azul marino */
+.hero{background:radial-gradient(60% 65% at 85% 85%,color-mix(in srgb,var(--acc) 45%,transparent),transparent 70%)}
+.btn.pri,.add{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+@media(hover:hover) and (pointer:fine){.btn.pri:hover,.add:hover{background:var(--acc-hi);border-color:var(--acc-hi)}}
+.add.done{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.strip{background:var(--acc);color:var(--acc-ink);border:0;padding:14px 0;margin-top:8px}
+.strip span::after{color:var(--acc-txt)}
+.price-tag{display:inline-block;background:var(--acc);color:var(--acc-ink);font-size:24px;padding:6px 14px 4px;border-radius:10px}
+.cathead{align-items:center}
+@media(hover:hover) and (pointer:fine){.card:hover{border-color:var(--acc-hi)}}
+.step{border-top:3px solid var(--acc)}
+.perk{border-left:3px solid var(--acc)}
+.ig{background:var(--acc);color:var(--acc-ink)}
+.ig p{color:inherit;opacity:.85}
+.ig .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.spot{transition:background-color 400ms ease;background:var(--spot,transparent)}
+.badge{background:var(--acc);color:var(--acc-ink)}
+.count{background:var(--acc-txt);color:var(--bg)}
+  
+
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:62;background:var(--s1);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform 200ms var(--ease-out)}
+.sheet-open .sheet{transform:none;transition:transform 380ms var(--ease-drawer)}
+.sheet-open .scrim{opacity:1;pointer-events:auto}
+.sheet .grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 16px}
+.sheet .sh-top{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.sheet .sh-top .ph{width:64px;height:76px;border-radius:10px;flex:none}
+.sheet b{display:block;font-size:16px}.sheet small{color:var(--mut)}
+.sheet .sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sheet .sizes button{min-height:52px;font-size:16px}
+@media(prefers-reduced-motion:reduce){.sheet,.sheet-open .sheet{transition:opacity 200ms ease}.sheet{opacity:0;transform:none}.sheet-open .sheet{opacity:1}}
+/* ===== celular ===== */
+.m-only{display:none}
+.menubtn{display:none}
+@media(max-width:860px){
+ .menubtn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:transform 120ms var(--ease-out)}
+ .menubtn:active{transform:scale(.94)}
+ .menubtn span{position:relative;width:18px;height:2px;background:currentColor;border-radius:2px;transition:background-color 150ms ease}
+ .menubtn span::before,.menubtn span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform 200ms var(--ease-out)}
+ .menubtn span::before{top:-6px}.menubtn span::after{top:6px}
+ .menu-open .menubtn span{background:transparent}
+ .menu-open .menubtn span::before{transform:translateY(6px) rotate(45deg)}
+ .menu-open .menubtn span::after{transform:translateY(-6px) rotate(-45deg)}
+ .bar{gap:10px}
+ nav.main{display:flex;position:fixed;left:0;right:0;top:72px;bottom:0;margin:0;flex-direction:column;flex-wrap:nowrap;gap:0;padding:12px max(4vw,16px) 32px;background:var(--bg);overflow-y:auto;opacity:0;transform:translateY(-8px);visibility:hidden;transition:opacity 150ms ease,transform 150ms var(--ease-out),visibility 0s 150ms}
+ .menu-open nav.main{opacity:1;transform:none;visibility:visible;transition:opacity 220ms ease,transform 260ms var(--ease-out)}
+ nav.main a{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:34px;font-weight:400;line-height:1.1;color:var(--ink);padding:14px 0;border-radius:0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+ nav.main a::after{content:"→";font-family:Inter,sans-serif;font-size:20px;color:var(--acc-txt)}
+ nav.main .mig{margin-top:24px;border:0;font:600 15px Inter,sans-serif;text-transform:none;color:var(--acc-txt)}
+ nav.main .mig::after{content:none}
+ .menu-open{overflow:hidden}
+ .menu-open header{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+ .cartbtn{margin-left:auto}
+}
+@media(max-width:760px){
+ .m-only{display:block}
+ .hero{padding-top:44px}
+ .hcrown{display:block!important;left:auto!important;right:-2px!important;top:-54px!important;width:58px!important;height:48px!important;transform:rotate(14deg)!important}
+ .collage .ph{border-radius:12px}
+ .hero .htxt{gap:18px}
+ .facts{margin:18px 0 26px}
+ .collage{margin-top:8px}
+ .shopby-w{margin-top:36px}
+ .shopby{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ .shopby a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink);transition:transform 120ms var(--ease-out)}
+ .shopby a:active{transform:scale(.95)}
+ .shopby .ph{display:block;width:100%;aspect-ratio:1/1;border-radius:999px;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+ .shopby .ph img{padding:12%}
+ .perks{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;padding-top:36px}
+ .perk{flex-direction:row;align-items:center;gap:10px;padding:0;background:none;border:0}
+ .perk svg{width:22px;height:22px}
+ .perk b{font-size:13.5px;line-height:1.3;font-weight:600}
+ .perk span{display:none}
+ .strip{margin-top:40px}
+ .cat{padding-top:64px}
+ .cathead{margin-bottom:20px}
+ .grid{gap:14px 10px}
+ .card{padding:6px;border-radius:16px}
+ .card .sizes{display:none}
+ .info{padding:10px 6px 4px;gap:4px}
+ .info h3{font-size:14.5px}
+ .row{margin-top:8px}
+ .sw{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:20px -16px;padding:4px 16px;scroll-snap-type:x proximity}
+ .sw button{flex:none;scroll-snap-align:start}
+ .how{padding:72px 0}
+ .faqside .bigc{display:none}
+ .faqg{display:flex;flex-direction:column}
+ .faqside{display:contents}
+ .faqside .ask{order:3;max-width:none;margin-top:24px}
+ .faqg>div:last-child{order:2}
+ .fnav{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+ .fnav a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:12px 16px;font-weight:600;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+ .fnav a:active{transform:scale(.97)}
+ .foot{flex-direction:column;align-items:flex-start;gap:14px}
+ .foot img{height:72px}
+ .foot .btn{width:100%}
+ .close{padding-top:72px}
+ .big{font-size:15vw}
+}
+@media(prefers-reduced-motion:reduce){.dd.draw{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.e{animation:fade 300ms ease both}.strip div{animation:none}.drawer,.open .drawer{transition:opacity 200ms ease}.drawer{opacity:0}.open .drawer{opacity:1}.btn,.card,.ph img,.sizes button{transition-property:background-color,color,border-color}.toast,.toast.show{transform:translate(-50%,0)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="d-crown" viewBox="0 0 120 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path pathLength="1" d="M16 74 C17 60 18 44 20 30 C28 40 35 48 42 55 C47 42 53 30 60 16 C66 30 72 42 78 54 C86 46 93 38 101 29 C103 44 104 59 104 74 C75 70 45 70 16 74Z"/>
+  <path pathLength="1" d="M12 86 C45 80 78 80 108 87"/>
+  <path pathLength="1" d="M20 22 a4 4 0 1 0 .1 0 M60 8 a4 4 0 1 0 .1 0 M101 21 a4 4 0 1 0 .1 0"/></g></symbol>
+ <symbol id="d-arrow" viewBox="0 0 100 60"><path pathLength="1" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M6 44 C24 14 56 8 86 28 M70 14 L88 29 L68 40"/></symbol>
+</svg>
+<a class="skip" href="#catalogo">Saltar al catálogo</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#inicio" aria-label="CMR Drop Shop, inicio"><img src="logo.png" alt="CMR Drop Shop" width="145" height="102"></a>
+    <nav class="main" id="menu" aria-label="Principal">
+      <a href="#essentials">Sudaderas</a>
+      <a href="#stwd">Hoodies STWD</a>
+      <a href="#gorras">Gorras</a>
+      <a href="#perfumes">Perfumes</a>
+      <a href="#colores">Colores STWD</a>
+      <a href="#como-comprar">Cómo comprar</a>
+      <a class="mig m-only" href="https://www.instagram.com/cmr_drop_shop/" target="_blank" rel="noopener">Instagram @cmr_drop_shop</a>
+    </nav>
+    <button class="btn ghost cartbtn" type="button" data-open aria-haspopup="dialog">Carrito <span class="count" data-count>0</span></button>
+    <button class="menubtn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="htxt">
+      <div class="rel"><h1 class="e">Sudaderas, gorras y perfumes con envío a todo el país</h1><svg class="dd draw hcrown" style="--dd:500ms;width:clamp(70px,8vw,120px);height:clamp(58px,6.6vw,100px);left:-46px;top:-78px;transform:rotate(-14deg)" aria-hidden="true"><use href="#d-crown"/></svg></div>
+      <div class="rel">
+      
+      <p class="lead e" style="--d:70ms">Hoodies Essentials y STWD, gorras originales de 31 Hats, MZ Hats y Caps Fans, y perfumes de 100 ml. Arma tu pedido aquí y mándalo por Instagram.</p>
+      <ul class="facts e" style="--d:120ms">
+        <li><b>$900</b>Sudaderas desde</li>
+        <li><b>S–XL</b>Tallas</li>
+        <li><b>$700</b>Perfumes desde</li>
+      </ul>
+      <div class="acts e" style="--d:160ms">
+        <a class="btn pri" href="#catalogo">Ver el catálogo</a>
+        <a class="btn ghost" href="https://www.instagram.com/cmr_drop_shop/" target="_blank" rel="noopener">Seguir en Instagram</a>
+      </div>
+      </div>
+    </div>
+    <div class="collage rel">
+      <a class="ph e" style="--d:90ms;--pad:5%;background:#f7f7f7" href="#essentials" aria-label="Ver sudaderas Essentials"><img src="img/hero-essentials.jpg" alt="Sudadera Essentials gris"></a>
+      <a class="ph e" style="--d:150ms;--pad:13%;background:#f7f7f7" href="#gorras" aria-label="Ver gorras"><img src="img/hero-mago.jpg" alt="Gorra 31 Hats MAGO Total Black"></a>
+      <a class="ph e" style="--d:200ms;--pad:10%;background:#f6f6f6" href="#perfumes" aria-label="Ver perfumes"><img src="img/hero-valentino.jpg" alt="Perfume Valentino Uomo Born in Roma EDT"></a>
+    </div>
+    <nav class="m-only shopby-w" aria-label="Compra por categoría">
+      <div class="shopby">
+        <a href="#essentials"><span class="ph" style="background:#ececec"><img src="img/p02.jpg" alt="" loading="lazy"></span>Essentials</a>
+        <a href="#stwd"><span class="ph" style="background:#f1f1f1"><img src="img/p11.jpg" alt="" loading="lazy"></span>STWD</a>
+        <a href="#gorras"><span class="ph" style="background:#f7f7f7"><img src="img/p24.jpg" alt="" loading="lazy"></span>Gorras</a>
+        <a href="#perfumes"><span class="ph" style="background:#ffffff"><img src="img/p30.jpg" alt="" loading="lazy"></span>Perfumes</a>
+      </div>
+    </nav>
+    <div class="perks">
+      <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><b>Envíos a todo el país</b><span>El costo se cotiza según tu ciudad.</span></div></div>
+      <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div><b>Pago por transferencia</b><span>O depósito, una vez confirmado tu pedido.</span></div></div>
+      <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 2.1 3.2-.3.7 3.1 2.7 1.7-1.3 2.9 1.3 2.9-2.7 1.7-.7 3.1-3.2-.3L12 21l-2.4-2.1-3.2.3-.7-3.1-2.7-1.7L4.3 12 3 9.1l2.7-1.7.7-3.1 3.2.3z"/><path d="M8.5 12l2.3 2.3 4.7-4.6"/></svg><div><b>Gorras originales</b><span>31 Hats, MZ Hats y Caps Fans.</span></div></div>
+      <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l-5 3 2 4 2-1v11h10V9l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></svg><div><b>Tallas S a XL</b><span>En todas las sudaderas y hoodies.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div><span>Essentials</span><span>STWD</span><span>31 Hats</span><span>MZ Hats</span><span>Caps Fans</span><span>Armaf</span><span>Rabanne</span><span>Valentino</span><span>Rasasi</span><span>Jean Paul Gaultier</span><span>Essentials</span><span>STWD</span><span>31 Hats</span><span>MZ Hats</span><span>Caps Fans</span><span>Armaf</span><span>Rabanne</span><span>Valentino</span><span>Rasasi</span><span>Jean Paul Gaultier</span></div></div>
+
+
+<section class="spot" id="colores" aria-labelledby="h-spot">
+  <div class="wrap spotg" data-id="p08">
+    <div class="rel"><div class="ph spotph" id="spotph" style="background:#f1f1f1"><img id="spotimg" src="img/p08.jpg" alt="Hoodie STWD azul, estampa crema grande"></div></div>
+    <div>
+      <h2 id="h-spot">Hoodies STWD en 20 colores</h2>
+      <p style="color:var(--mut);margin:0">Elige un color para verlo. Todos a $1,200, tallas S a XL.</p>
+      <div class="now" id="spotname" aria-live="polite">Hoodie STWD · Azul, estampa crema grande</div>
+      <span class="pr">$1,200</span>
+      <div class="sw" id="sw" role="group" aria-label="Colores de STWD"></div>
+      <div class="sizes" role="group" aria-label="Talla"><button type="button" data-size="S" aria-pressed="false">S</button><button type="button" data-size="M" aria-pressed="false">M</button><button type="button" data-size="L" aria-pressed="false">L</button><button type="button" data-size="XL" aria-pressed="false">XL</button></div>
+      <button class="btn add" type="button" data-add><span>Agregar al carrito</span></button>
+    </div>
+  </div>
+</section>
+
+<nav class="chips" id="catalogo" aria-label="Categorías del catálogo">
+  <div class="wrap">
+    <div class="links">
+    <a href="#essentials">Sudaderas Essentials</a>
+    <a href="#stwd">Sudaderas y hoodies STWD</a>
+    <a href="#gorras">Gorras</a>
+    <a href="#perfumes">Perfumes</a>
+    </div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Buscar: rosa, 31 Hats, Armaf…" aria-label="Buscar en el catálogo">
+      <select id="sort" aria-label="Ordenar"><option value="">Orden del catálogo</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select>
+    </div>
+  </div>
+</nav>
+<div id="cats"></div>
+<div class="wrap"><p class="noresult" id="nores" hidden>No encontramos nada con esa búsqueda. Prueba con otro color o marca, o escríbenos por Instagram.</p></div>
+
+<section class="how" id="como-comprar">
+  <div class="wrap">
+    <h2 class="ttl">Cómo hacer tu pedido</h2>
+    <div class="steps">
+      <div class="step"><svg class="dd " style="" aria-hidden="true"><use href="#d-arrow"/></svg><div class="n">1</div><h3>Arma tu carrito</h3><p>Elige tus piezas y la talla de cada sudadera (S, M, L o XL). Agrega todo al carrito.</p></div>
+      <div class="step"><svg class="dd " style="" aria-hidden="true"><use href="#d-arrow"/></svg><div class="n">2</div><h3>Mándalo por Instagram</h3><p>En el carrito pon tu nombre y ciudad, toca "Enviar pedido" y pega el mensaje en el chat de @cmr_drop_shop.</p></div>
+      <div class="step"><div class="n">3</div><h3>Paga y recibe</h3><p>Te confirmamos existencias y el costo de envío. Pagas por transferencia o depósito y enviamos a todo el país.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="preguntas" aria-labelledby="h-faq">
+  <div class="wrap faqg">
+    <div class="faqside">
+      <h2 id="h-faq">Preguntas frecuentes</h2>
+      <svg class="bigc" viewBox="0 0 120 100" aria-hidden="true"><use href="#d-crown"/></svg>
+      <div class="ask"><b>¿Otra duda?</b><p>Escríbenos por mensaje directo y te contestamos.</p><a class="btn ghost" href="https://ig.me/m/cmr_drop_shop" target="_blank" rel="noopener">Mandar mensaje</a></div>
+    </div>
+    <div>
+      <details><summary>¿Cuánto cuesta el envío?</summary><p>Enviamos a todo el país. El costo depende de tu ciudad; te lo cotizamos por Instagram cuando nos mandas tu pedido.</p></details>
+      <details><summary>¿Cómo pago?</summary><p>Por transferencia o depósito. Primero confirmamos que tengamos tus piezas y tallas, y después te pasamos los datos de pago.</p></details>
+      <details><summary>¿Las gorras son originales?</summary><p>Sí, todas son originales excepto la Barbas Hats Chrome CT, que es G5.</p></details>
+      <details><summary>¿Qué tallas manejan?</summary><p>Sudaderas y hoodies en S, M, L y XL. Si tienes duda de cuál te queda, pregúntanos por Instagram antes de pedir.</p></details>
+      <details><summary>¿De qué tamaño son los perfumes?</summary><p>Todos los perfumes son de 100 ml.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ig" aria-labelledby="h-ig">
+  <div class="wrap igg">
+    <div class="rel">
+      <h2 id="h-ig">Los nuevos drops, primero en Instagram</h2>
+      <p>Síguenos para ver lo que va llegando y escríbenos por mensaje directo para apartar tu pieza.</p>
+      <a class="btn" href="https://www.instagram.com/cmr_drop_shop/" target="_blank" rel="noopener">Seguir a @cmr_drop_shop</a>
+    </div>
+    <div class="mos rel">
+      <a class="ph" href="#stwd" style="background:#f0f0f0" aria-label="Hoodie STWD rojo"><img src="img/p16.jpg" alt="" loading="lazy"></a>
+      <a class="ph" href="#gorras" style="background:#f7f7f7" aria-label="Gorra 31 Hats LA After Dark"><img src="img/p24.jpg" alt="" loading="lazy"></a>
+      <a class="ph" href="#stwd" style="background:#f0f0f0" aria-label="Hoodie STWD rosa"><img src="img/p17.jpg" alt="" loading="lazy"></a>
+      <a class="ph" href="#perfumes" style="background:#e1e1e1" aria-label="Perfume Le Beau Paradise Garden"><img src="img/p34.jpg" alt="" loading="lazy"></a>
+      <a class="ph" href="#essentials" style="background:#fbfaf8" aria-label="Sudadera Essentials café"><img src="img/p03.jpg" alt="" loading="lazy"></a>
+      <a class="ph" href="#stwd" style="background:#f0f0f0" aria-label="Hoodie STWD celeste"><img src="img/p12.jpg" alt="" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="close">
+  <div class="wrap">
+    <div class="rel"><svg class="dd draw" style="--dd:0ms;width:clamp(60px,9vw,140px);height:clamp(50px,7.5vw,117px);left:clamp(-10px,-1vw,-20px);top:clamp(-62px,-9vw,-134px);transform:rotate(-12deg)" aria-hidden="true"><use href="#d-crown"/></svg><div class="big" aria-hidden="true"><span>CMR</span> Drop Shop</div></div>
+    <nav class="fnav m-only" aria-label="Pie de página"><a href="#essentials">Sudaderas</a><a href="#stwd">Hoodies STWD</a><a href="#gorras">Gorras</a><a href="#perfumes">Perfumes</a><a href="#preguntas">Preguntas</a></nav>
+    <div class="foot">
+      <img src="logo.png" alt="CMR Drop Shop" width="145" height="102">
+      <span>Envíos a todo el país · Pago por transferencia o depósito</span>
+      <a class="btn ghost" href="https://www.instagram.com/cmr_drop_shop/" target="_blank" rel="noopener">Instagram @cmr_drop_shop</a>
+    </div>
+  </div>
+</footer>
+
+<div class="scrim" data-close></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="ct" id="drawer" inert>
+  <div class="dh"><h2 id="ct">Tu pedido</h2><button class="x" type="button" data-close aria-label="Cerrar carrito">✕</button></div>
+  <div class="items" id="items"></div>
+  <form class="df" id="order">
+    <div class="tot"><span>Total</span><span id="total">$0</span></div>
+    <label for="nm">Tu nombre<input id="nm" autocomplete="name" placeholder="Nombre y apellido"></label>
+    <label for="cy">Ciudad y estado<input id="cy" autocomplete="address-level2" placeholder="Para cotizar el envío"></label>
+    <button class="btn pri" type="submit">Enviar pedido por Instagram</button>
+    <button class="btn ghost" type="button" id="copy">Solo copiar el pedido</button>
+    <p class="note">El mensaje se copia solo; ábrelo en el chat de @cmr_drop_shop y pégalo. El envío se cotiza aparte.</p>
+  </form>
+</aside>
+<div class="mbar" id="mbar"><button class="btn pri" type="button" data-open>Ver carrito · <span data-count>0</span> · <span data-sum>$0</span></button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" inert>
+  <div class="grab"></div>
+  <div class="sh-top"><div class="ph" id="sh-ph"><img id="sh-img" alt=""></div><div><b id="sh-t">Elige tu talla</b><small id="sh-n"></small></div></div>
+  <div class="sizes" role="group" aria-label="Talla"><button type="button" data-pick="S">S</button><button type="button" data-pick="M">M</button><button type="button" data-pick="L">L</button><button type="button" data-pick="XL">XL</button></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const IG='https://ig.me/m/cmr_drop_shop';
+const CATS=[
+ {id:'essentials',icon:'star',t:'Sudaderas Essentials',d:'Hoodie Essentials en cuatro colores, corte amplio.',price:900,sz:1,items:[
+  ['Sudadera Essentials','Gris oscuro',0],['Sudadera Essentials','Gris claro',1],['Sudadera Essentials','Negro',2],['Sudadera Essentials','Café',3]]},
+ {id:'stwd',icon:'spiral',t:'Sudaderas y hoodies STWD',d:'Veinte modelos: estampa grande en la espalda, en la capucha o en cursiva.',price:1200,sz:1,items:[
+  ['Sudadera STWD','Negra',4],['Sudadera STWD','Negra / blanca',5],
+  ['Hoodie STWD','Negro, estampa blanca grande',6],['Hoodie boxy STWD','Negro',7],['Hoodie STWD','Azul, estampa crema grande',8],['Hoodie STWD','Blanca',9],['Hoodie STWD','Gris',10],['Hoodie STWD','Negro, estampa cursiva grande',11],
+  ['Hoodie STWD','Celeste',12],['Hoodie STWD','Blanco roto, estampa en capucha',13],['Hoodie STWD','Azul, estampa en capucha',14],['Hoodie STWD','Azul gris',15],['Hoodie STWD','Rojo',16],['Hoodie STWD','Rosa',17],
+  ['Hoodie STWD','Marrón',18],['Hoodie STWD','Chocolate',19],['Hoodie STWD','Negro, estampa en capucha',20],['Hoodie STWD','Cenizo',21],['Hoodie STWD','Vigoré claro',22],['Hoodie STWD','Blanco roto, estampa gris grande',23]]},
+ {id:'gorras',icon:'crown',t:'Gorras',d:'Todas originales, excepto la Barbas Hats Chrome CT, que es G5.',items:[
+  ['31 Hats LA After Dark','Original',24,2000],['MZ Hats Murakami LV Blk/Blue','Original',25,1200],['Barbas Hats Chrome CT','G5',26,1000],['Caps Fans Detroit All Black Visor Suede','Original',27,1200],['31 Hats Oriental Travis Flower Black','Original',28,2200],['31 Hats MAGO Total Black','Original',29,2500]]},
+ {id:'perfumes',icon:'burst',t:'Perfumes',d:'Frascos de 100 ml.',items:[
+  ['Armaf Club de Nuit Intense Man','100 ml',30,1200],['Rabanne Invictus Victory Elixir','100 ml',31,1999],['Valentino Uomo Born in Roma EDT','100 ml',32,2300],['Rasasi Hawas Ice','100 ml',33,899],['Jean Paul Gaultier Le Beau Paradise Garden','100 ml',34,1750],['Armaf Odyssey Mandarin Sky','100 ml',35,700]]}
+];
+const P={};
+const money=n=>'$'+n.toLocaleString('es-MX');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+CATS.forEach(c=>c.items.forEach(([n,v,i,pr])=>{P['p'+i]={id:'p'+i,n,v,img:'img/p'+String(i).padStart(2,'0')+'.jpg',pr:pr||c.price,sz:!!c.sz,cat:c.id}}));
+const SIZES=['S','M','L','XL'];
+const BG=['#f7f7f7','#ffffff','#ececec','#fbfaf8','#f1f1f1','#ffffff','#f1f1f1','#f0f0f0','#f1f1f1','#f1f1f1','#f1f1f1','#f1f1f1','#f0f0f0','#f0f0f0','#f0f0f0','#f0f0f0','#f0f0f0','#f0f0f0','#f0f0f0','#f1f1f1','#f0f0f0','#f0f0f0','#f0f0f0','#f1f1f1','#f7f7f7','#f7f7f7','#ffffff','#f7f7f7','#f7f7f7','#f7f7f7','#ffffff','#ffffff','#f6f6f6','#ffffff','#e1e1e1','#ffffff'];
+
+document.getElementById('cats').innerHTML=CATS.map(c=>`
+<section class="cat" id="${c.id}" aria-labelledby="h-${c.id}">
+ <div class="wrap">
+  <div class="cathead"><div><h2 id="h-${c.id}" class="ttl">${esc(c.t)}</h2><p>${esc(c.d)}</p></div><span class="price-tag">${c.price?money(c.price)+' c/u':'Desde '+money(Math.min(...c.items.map(x=>x[3])))}</span></div>
+  <div class="grid${c.items.length===6?' g3':''}">${c.items.map(([,,i])=>card(P['p'+i])).join('')}</div>
+ </div>
+</section>`).join('');
+
+function card(p){
+ const badge=p.cat==='gorras'?p.v:p.cat==='perfumes'?'100 ml':'';
+ return `<article class="card" data-id="${p.id}">
+  <div class="ph${p.cat==='perfumes'?' fit':''}" style="background:${BG[+p.id.slice(1)]}">${badge?`<span class="badge">${esc(badge)}</span>`:''}<img src="${p.img}" alt="${esc(p.n+' '+p.v)}" loading="lazy" width="400" height="500"></div>
+  <div class="info"><h3>${esc(p.n)}</h3>${p.cat==='gorras'||p.cat==='perfumes'?'':`<small>${esc(p.v)}</small>`}
+   ${p.sz?`<div class="sizes" role="group" aria-label="Talla de ${esc(p.n+' '+p.v)}">${SIZES.map(s=>`<button type="button" data-size="${s}" aria-pressed="false">${s}</button>`).join('')}</div>`:''}
+   <div class="row"><span class="pr">${money(p.pr)}</span><button class="btn add" type="button" data-add><span>Agregar</span></button></div></div></article>`;
+}
+
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem('cmr-cart')||'[]').filter(l=>P[l.id])}catch(e){}
+const save=()=>{try{localStorage.setItem('cmr-cart',JSON.stringify(cart))}catch(e){}};
+const toastEl=document.getElementById('toast');let tt;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2600)};
+
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-size]');
+ if(s){s.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===s));return}
+ const a=e.target.closest('[data-add]');
+ if(a){
+  const c=a.closest('[data-id]'),p=P[c.dataset.id];let size='';
+  if(p.sz){const g=c.querySelector('.sizes'),on=g.querySelector('[aria-pressed=true]');
+   if(!on){if(!g.offsetParent){openSheet(p,a);return}toast('Elige una talla primero');g.querySelector('button').focus();return}size=on.dataset.size}
+  addItem(p,size,a);return}
+ const pk=e.target.closest('[data-pick]');
+ if(pk&&pend){const {p,btn}=pend;closeSheet();addItem(p,pk.dataset.pick,btn);return}
+ if(e.target.closest('[data-open]'))return openD(true);
+ if(e.target.closest('[data-close]')){if(document.body.classList.contains('sheet-open'))return closeSheet();return openD(false)}
+ const q=e.target.closest('[data-q]');
+ if(q){const l=cart[+q.dataset.i];l.q+= +q.dataset.q;if(l.q<1)cart.splice(+q.dataset.i,1);save();render();return}
+ const r=e.target.closest('[data-rm]');
+ if(r){cart.splice(+r.dataset.i,1);save();render()}
+});
+const dr=document.getElementById('drawer');let last;
+function addItem(p,size,a){const l=cart.find(x=>x.id===p.id&&x.size===size);l?l.q++:cart.push({id:p.id,size,q:1});
+ save();render();bump();const lbl=a.dataset.lbl||(a.dataset.lbl=a.firstElementChild.textContent);swap(a,'Agregado ✓',true);setTimeout(()=>swap(a,lbl,false),1400);
+ toast(p.n+(size?' talla '+size:'')+' en tu carrito')}
+const sh=document.getElementById('sheet');let pend=null,shLast;
+function openSheet(p,btn){pend={p,btn};shLast=btn;document.getElementById('sh-img').src=p.img;document.getElementById('sh-ph').style.background=BG[+p.id.slice(1)];
+ document.getElementById('sh-n').textContent=p.n+' · '+p.v+' · '+money(p.pr);document.body.classList.add('sheet-open');sh.inert=false;
+ document.querySelectorAll('header,main,footer').forEach(x=>x.inert=true);sh.querySelector('[data-pick]').focus({preventScroll:true})}
+function closeSheet(){document.body.classList.remove('sheet-open');sh.inert=true;document.querySelectorAll('header,main,footer').forEach(x=>x.inert=false);pend=null;if(shLast)shLast.focus({preventScroll:true})}
+const bg=[document.querySelector('header'),document.querySelector('main'),document.querySelector('footer'),document.getElementById('mbar')];
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function bump(){if(RM.matches)return;document.querySelectorAll('[data-count]').forEach(x=>x.animate([{transform:'scale(.8)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:320,easing:'cubic-bezier(.23,1,.32,1)'}))}
+function swap(btn,txt,done){const sp=btn.firstElementChild;btn.classList.add('swap');setTimeout(()=>{sp.textContent=txt;btn.classList.toggle('done',done);btn.classList.remove('swap')},100)}
+function openD(on){document.body.classList.toggle('open',on);dr.inert=!on;bg.forEach(x=>x.inert=on);if(on){last=document.activeElement;dr.querySelector('.x').focus()}else if(last)last.focus()}
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.body.classList.contains('sheet-open'))closeSheet();else if(document.body.classList.contains('open'))openD(false)});
+
+function render(){
+ const n=cart.reduce((a,l)=>a+l.q,0),sum=cart.reduce((a,l)=>a+l.q*P[l.id].pr,0);
+ document.querySelectorAll('[data-count]').forEach(x=>x.textContent=n);
+ document.querySelectorAll('[data-sum]').forEach(x=>x.textContent=money(sum));
+ document.getElementById('total').textContent=money(sum);
+ document.getElementById('mbar').classList.toggle('on',n>0);
+ document.getElementById('items').innerHTML=cart.length?cart.map((l,i)=>{const p=P[l.id];return `<div class="it">
+  <div class="ph" style="background:${BG[+p.id.slice(1)]}"><img src="${p.img}" alt=""></div>
+  <div><b>${esc(p.n)}</b><small>${esc(p.v)}${l.size?' · Talla '+l.size:''} · ${money(p.pr)}</small>
+   <div class="qty"><button type="button" data-q="-1" data-i="${i}" aria-label="Quitar uno">−</button><span>${l.q}</span><button type="button" data-q="1" data-i="${i}" aria-label="Agregar uno">+</button></div></div>
+  <div style="text-align:right"><div class="pr">${money(p.pr*l.q)}</div><button type="button" class="rm" data-rm data-i="${i}">Quitar</button></div></div>`}).join(''):'<p class="empty">Tu carrito está vacío.<br>Agrega piezas desde el catálogo.</p>';
+}
+function msg(){
+ const nm=document.getElementById('nm').value.trim(),cy=document.getElementById('cy').value.trim();
+ const lines=cart.map(l=>{const p=P[l.id];return `• ${l.q} x ${p.n} ${p.v}${l.size?' (talla '+l.size+')':''}: ${money(p.pr*l.q)}`});
+ const sum=cart.reduce((a,l)=>a+l.q*P[l.id].pr,0);
+ return `Hola CMR Drop Shop, quiero hacer este pedido:\n${lines.join('\n')}\nTotal: ${money(sum)} + envío`+(nm?`\nNombre: ${nm}`:'')+(cy?`\nCiudad: ${cy}`:'');
+}
+async function copy(){try{await navigator.clipboard.writeText(msg());return true}catch(e){return false}}
+document.getElementById('order').addEventListener('submit',async e=>{
+ e.preventDefault();if(!cart.length)return toast('Tu carrito está vacío');
+ const pending=copy();
+ const a=document.createElement('a');a.href=IG;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+ toast(await pending?'Pedido copiado. Pégalo en el chat de Instagram':'No se pudo copiar; usa "Solo copiar el pedido"');
+});
+document.getElementById('copy').addEventListener('click',async()=>{if(!cart.length)return toast('Tu carrito está vacío');toast(await copy()?'Pedido copiado':'Tu navegador no dejó copiar el pedido')});
+
+
+const SWC={4:'#141414',5:'linear-gradient(135deg,#141414 50%,#f2f2f2 50%)',6:'#141414',7:'#1c1c1c',8:'#2c4566',9:'#f6f6f4',10:'#55574f',11:'#141414',12:'#a9cdeb',13:'#efebe0',14:'#26395c',15:'#4b5563',16:'#e8402e',17:'#ef6fa5',18:'#6b4430',19:'#432c20',20:'#141414',21:'#e4ddcf',22:'#fafafa',23:'#f2f2f2'};
+const spot=document.querySelector('.spotg'),sw=document.getElementById('sw');
+sw.innerHTML=Object.keys(SWC).map(i=>{const p=P['p'+i];return `<button type="button" data-sw="${p.id}" aria-pressed="${p.id==='p08'}" aria-label="${esc(p.n+' '+p.v)}" title="${esc(p.v)}"><i style="background:${SWC[i]}"></i></button>`}).join('');
+sw.addEventListener('click',e=>{const b=e.target.closest('[data-sw]');if(!b)return;const p=P[b.dataset.sw];
+ sw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));spot.dataset.id=p.id;
+ const ph=document.getElementById('spotph'),im=document.getElementById('spotimg');ph.classList.add('swap');
+ setTimeout(()=>{im.src=p.img;im.alt=p.n+' '+p.v;ph.style.background=BG[+p.id.slice(1)];ph.classList.remove('swap')},120);
+ document.getElementById('spotname').textContent=p.n+' · '+p.v;tint(b.dataset.sw)});
+function tint(id){const c=SWC[+id.slice(1)];const solid=c.startsWith('#')?c:'#141414';document.querySelector('.spot').style.setProperty('--spot','color-mix(in srgb,'+solid+' 22%,#0b0b0c)')}
+tint('p08');
+const q=document.getElementById('q'),sort=document.getElementById('sort'),norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+CATS.forEach(c=>{document.querySelectorAll('#'+c.id+' .card').forEach((el,i)=>el.dataset.o=i)});
+function filt(){const t=norm(q.value.trim());let any=0;
+ CATS.forEach(c=>{const sec=document.getElementById(c.id),g=sec.querySelector('.grid'),cards=[...g.children];let n=0;
+  cards.forEach(el=>{const p=P[el.dataset.id],ok=!t||norm(p.n+' '+p.v+' '+c.t).includes(t);el.hidden=!ok;n+=ok});
+  sec.hidden=!n;any+=n;
+  cards.sort((a,b)=>sort.value==='asc'?P[a.dataset.id].pr-P[b.dataset.id].pr:sort.value==='desc'?P[b.dataset.id].pr-P[a.dataset.id].pr:a.dataset.o-b.dataset.o).forEach(el=>g.appendChild(el))});
+ document.getElementById('nores').hidden=!!any}
+q.addEventListener('input',filt);sort.addEventListener('change',filt);
+
+const mb=document.querySelector('.menubtn'),menu=document.getElementById('menu');
+function setMenu(on){document.body.classList.toggle('menu-open',on);mb.setAttribute('aria-expanded',on);mb.setAttribute('aria-label',on?'Cerrar menú':'Abrir menú');document.querySelector('main').inert=on;document.querySelector('footer').inert=on}
+mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open')){setMenu(false);mb.focus()}});
+matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
+const chips=[...document.querySelectorAll('.chips a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)chips.forEach(c=>c.classList.toggle('on',c.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+CATS.forEach(c=>io.observe(document.getElementById(c.id)));
+render();
+}
+</script>
+</body>
+</html>
